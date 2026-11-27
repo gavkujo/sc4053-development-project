@@ -1,0 +1,811 @@
+{
+ "sizes": [
+  16,
+  32,
+  64,
+  128,
+  256,
+  300,
+  512
+ ],
+ "rows": [
+  {
+   "realistic": 0,
+   "bidders": 1,
+   "n": 16,
+   "finalize": 341543,
+   "first_claim": 429671,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "one bidder"
+  },
+  {
+   "realistic": 0,
+   "bidders": 1,
+   "n": 32,
+   "finalize": 424627,
+   "first_claim": 512755,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "one bidder"
+  },
+  {
+   "realistic": 0,
+   "bidders": 1,
+   "n": 64,
+   "finalize": 590795,
+   "first_claim": 678923,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "one bidder"
+  },
+  {
+   "realistic": 0,
+   "bidders": 1,
+   "n": 128,
+   "finalize": 923131,
+   "first_claim": 1011259,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "one bidder"
+  },
+  {
+   "realistic": 0,
+   "bidders": 1,
+   "n": 256,
+   "finalize": 1591543,
+   "first_claim": 1679671,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "one bidder"
+  },
+  {
+   "realistic": 0,
+   "bidders": 1,
+   "n": 300,
+   "finalize": 1820959,
+   "first_claim": 1909087,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "one bidder"
+  },
+  {
+   "realistic": 0,
+   "bidders": 1,
+   "n": 512,
+   "finalize": 2928367,
+   "first_claim": 3016495,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "one bidder"
+  },
+  {
+   "realistic": 0,
+   "bidders": 8,
+   "n": 16,
+   "finalize": 780208,
+   "first_claim": 833559,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "half distinct"
+  },
+  {
+   "realistic": 0,
+   "bidders": 8,
+   "n": 32,
+   "finalize": 883192,
+   "first_claim": 936543,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "eight bidders"
+  },
+  {
+   "realistic": 0,
+   "bidders": 8,
+   "n": 64,
+   "finalize": 1089160,
+   "first_claim": 1142511,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "eight bidders"
+  },
+  {
+   "realistic": 0,
+   "bidders": 8,
+   "n": 128,
+   "finalize": 1445772,
+   "first_claim": 1533900,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "eight bidders"
+  },
+  {
+   "realistic": 0,
+   "bidders": 8,
+   "n": 256,
+   "finalize": 2149608,
+   "first_claim": 2230436,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "eight bidders"
+  },
+  {
+   "realistic": 0,
+   "bidders": 8,
+   "n": 300,
+   "finalize": 2379024,
+   "first_claim": 2459852,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "eight bidders"
+  },
+  {
+   "realistic": 0,
+   "bidders": 8,
+   "n": 512,
+   "finalize": 3486432,
+   "first_claim": 3567260,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "eight bidders"
+  },
+  {
+   "realistic": 0,
+   "bidders": 8,
+   "n": 16,
+   "finalize": 780208,
+   "first_claim": 833559,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "half distinct"
+  },
+  {
+   "realistic": 0,
+   "bidders": 16,
+   "n": 32,
+   "finalize": 1321296,
+   "first_claim": 1374647,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "half distinct"
+  },
+  {
+   "realistic": 0,
+   "bidders": 32,
+   "n": 64,
+   "finalize": 2403472,
+   "first_claim": 2456823,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "half distinct"
+  },
+  {
+   "realistic": 0,
+   "bidders": 64,
+   "n": 128,
+   "finalize": 4567824,
+   "first_claim": 4621175,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "half distinct"
+  },
+  {
+   "realistic": 0,
+   "bidders": 128,
+   "n": 256,
+   "finalize": 8920168,
+   "first_claim": 8973519,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "half distinct"
+  },
+  {
+   "realistic": 0,
+   "bidders": 150,
+   "n": 300,
+   "finalize": 10414070,
+   "first_claim": 10467421,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "half distinct"
+  },
+  {
+   "realistic": 0,
+   "bidders": 256,
+   "n": 512,
+   "finalize": 17624856,
+   "first_claim": 17678207,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "half distinct"
+  },
+  {
+   "realistic": 0,
+   "bidders": 16,
+   "n": 16,
+   "finalize": 1178512,
+   "first_claim": 1231863,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "all distinct"
+  },
+  {
+   "realistic": 0,
+   "bidders": 32,
+   "n": 32,
+   "finalize": 2117904,
+   "first_claim": 2171255,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "all distinct"
+  },
+  {
+   "realistic": 0,
+   "bidders": 64,
+   "n": 64,
+   "finalize": 3996688,
+   "first_claim": 4050039,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "all distinct"
+  },
+  {
+   "realistic": 0,
+   "bidders": 128,
+   "n": 128,
+   "finalize": 7754256,
+   "first_claim": 7807607,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "all distinct"
+  },
+  {
+   "realistic": 0,
+   "bidders": 256,
+   "n": 256,
+   "finalize": 15253232,
+   "first_claim": 15306583,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "all distinct"
+  },
+  {
+   "realistic": 0,
+   "bidders": 300,
+   "n": 300,
+   "finalize": 17792720,
+   "first_claim": 17846071,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "all distinct"
+  },
+  {
+   "realistic": 0,
+   "bidders": 512,
+   "n": 512,
+   "finalize": 30251184,
+   "first_claim": 30304535,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "all distinct"
+  },
+  {
+   "realistic": 1,
+   "bidders": 1,
+   "n": 16,
+   "finalize": 295288,
+   "first_claim": 355939,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "one bidder"
+  },
+  {
+   "realistic": 1,
+   "bidders": 1,
+   "n": 32,
+   "finalize": 374632,
+   "first_claim": 435283,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "one bidder"
+  },
+  {
+   "realistic": 1,
+   "bidders": 1,
+   "n": 64,
+   "finalize": 533320,
+   "first_claim": 593971,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "one bidder"
+  },
+  {
+   "realistic": 1,
+   "bidders": 1,
+   "n": 128,
+   "finalize": 850696,
+   "first_claim": 911347,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "one bidder"
+  },
+  {
+   "realistic": 1,
+   "bidders": 1,
+   "n": 256,
+   "finalize": 1485448,
+   "first_claim": 1546099,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "one bidder"
+  },
+  {
+   "realistic": 1,
+   "bidders": 1,
+   "n": 300,
+   "finalize": 1703644,
+   "first_claim": 1764295,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "one bidder"
+  },
+  {
+   "realistic": 1,
+   "bidders": 1,
+   "n": 512,
+   "finalize": 2754952,
+   "first_claim": 2815603,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "one bidder"
+  },
+  {
+   "realistic": 1,
+   "bidders": 8,
+   "n": 16,
+   "finalize": 678629,
+   "first_claim": 739280,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "half distinct"
+  },
+  {
+   "realistic": 1,
+   "bidders": 8,
+   "n": 32,
+   "finalize": 757973,
+   "first_claim": 818624,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "eight bidders"
+  },
+  {
+   "realistic": 1,
+   "bidders": 8,
+   "n": 64,
+   "finalize": 916661,
+   "first_claim": 977312,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "eight bidders"
+  },
+  {
+   "realistic": 1,
+   "bidders": 8,
+   "n": 128,
+   "finalize": 1234037,
+   "first_claim": 1294688,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "eight bidders"
+  },
+  {
+   "realistic": 1,
+   "bidders": 8,
+   "n": 256,
+   "finalize": 1868789,
+   "first_claim": 1929440,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "eight bidders"
+  },
+  {
+   "realistic": 1,
+   "bidders": 8,
+   "n": 300,
+   "finalize": 2122409,
+   "first_claim": 2175760,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "eight bidders"
+  },
+  {
+   "realistic": 1,
+   "bidders": 8,
+   "n": 512,
+   "finalize": 3138293,
+   "first_claim": 3198944,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "eight bidders"
+  },
+  {
+   "realistic": 1,
+   "bidders": 8,
+   "n": 16,
+   "finalize": 678629,
+   "first_claim": 739280,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "half distinct"
+  },
+  {
+   "realistic": 1,
+   "bidders": 16,
+   "n": 32,
+   "finalize": 1196077,
+   "first_claim": 1256728,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "half distinct"
+  },
+  {
+   "realistic": 1,
+   "bidders": 32,
+   "n": 64,
+   "finalize": 2230973,
+   "first_claim": 2291624,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "half distinct"
+  },
+  {
+   "realistic": 1,
+   "bidders": 64,
+   "n": 128,
+   "finalize": 4300765,
+   "first_claim": 4361416,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "half distinct"
+  },
+  {
+   "realistic": 1,
+   "bidders": 128,
+   "n": 256,
+   "finalize": 8440349,
+   "first_claim": 8501000,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "half distinct"
+  },
+  {
+   "realistic": 1,
+   "bidders": 150,
+   "n": 300,
+   "finalize": 9898755,
+   "first_claim": 9952106,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "half distinct"
+  },
+  {
+   "realistic": 1,
+   "bidders": 256,
+   "n": 512,
+   "finalize": 16719517,
+   "first_claim": 16780168,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "half distinct"
+  },
+  {
+   "realistic": 1,
+   "bidders": 16,
+   "n": 16,
+   "finalize": 1116733,
+   "first_claim": 1177384,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "all distinct"
+  },
+  {
+   "realistic": 1,
+   "bidders": 32,
+   "n": 32,
+   "finalize": 2072285,
+   "first_claim": 2132936,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "all distinct"
+  },
+  {
+   "realistic": 1,
+   "bidders": 64,
+   "n": 64,
+   "finalize": 3983389,
+   "first_claim": 4044040,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "all distinct"
+  },
+  {
+   "realistic": 1,
+   "bidders": 128,
+   "n": 128,
+   "finalize": 7805597,
+   "first_claim": 7866248,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "all distinct"
+  },
+  {
+   "realistic": 1,
+   "bidders": 256,
+   "n": 256,
+   "finalize": 15450013,
+   "first_claim": 15510664,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "all distinct"
+  },
+  {
+   "realistic": 1,
+   "bidders": 300,
+   "n": 300,
+   "finalize": 18113205,
+   "first_claim": 18166556,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "all distinct"
+  },
+  {
+   "realistic": 1,
+   "bidders": 512,
+   "n": 512,
+   "finalize": 30738845,
+   "first_claim": 30799496,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "all distinct"
+  }
+ ],
+ "fits": [
+  {
+   "realistic": 0,
+   "workload": "one bidder",
+   "quantity": "finalize",
+   "slope": 5215.493272859387,
+   "intercept": 257014.2570142746,
+   "r2": 0.9999989115255529,
+   "n_at_tx_cap": 3163,
+   "n_at_budget": 905
+  },
+  {
+   "realistic": 0,
+   "workload": "one bidder",
+   "quantity": "first_claim",
+   "slope": 5215.493272859387,
+   "intercept": 345142.2570142746,
+   "r2": 0.9999989115255529,
+   "n_at_tx_cap": 3146,
+   "n_at_budget": 888
+  },
+  {
+   "realistic": 0,
+   "workload": "eight bidders",
+   "quantity": "finalize",
+   "slope": 5447.395834798303,
+   "intercept": 726886.0354405454,
+   "r2": 0.9992903513998606,
+   "n_at_tx_cap": 2942,
+   "n_at_budget": 780
+  },
+  {
+   "realistic": 0,
+   "workload": "eight bidders",
+   "quantity": "first_claim",
+   "slope": 5508.38997784966,
+   "intercept": 785583.8441389492,
+   "r2": 0.9987660018807083,
+   "n_at_tx_cap": 2899,
+   "n_at_budget": 761
+  },
+  {
+   "realistic": 0,
+   "workload": "half distinct",
+   "quantity": "finalize",
+   "slope": 33961.75694395612,
+   "intercept": 229987.98818648513,
+   "r2": 0.9999989743941592,
+   "n_at_tx_cap": 486,
+   "n_at_budget": 139
+  },
+  {
+   "realistic": 0,
+   "workload": "half distinct",
+   "quantity": "first_claim",
+   "slope": 33961.75694395612,
+   "intercept": 283338.98818648513,
+   "r2": 0.9999989743941592,
+   "n_at_tx_cap": 485,
+   "n_at_budget": 138
+  },
+  {
+   "realistic": 0,
+   "workload": "all distinct",
+   "quantity": "finalize",
+   "slope": 58590.64050816867,
+   "intercept": 243991.17361648194,
+   "r2": 0.9999983275773124,
+   "n_at_tx_cap": 281,
+   "n_at_budget": 80
+  },
+  {
+   "realistic": 0,
+   "workload": "all distinct",
+   "quantity": "first_claim",
+   "slope": 58590.64050816867,
+   "intercept": 297342.17361648194,
+   "r2": 0.9999983275773124,
+   "n_at_tx_cap": 280,
+   "n_at_budget": 79
+  },
+  {
+   "realistic": 1,
+   "workload": "one bidder",
+   "quantity": "finalize",
+   "slope": 4959.0,
+   "intercept": 215943.99999999988,
+   "r2": 1.0,
+   "n_at_tx_cap": 3335,
+   "n_at_budget": 960
+  },
+  {
+   "realistic": 1,
+   "workload": "one bidder",
+   "quantity": "first_claim",
+   "slope": 4959.0,
+   "intercept": 276594.9999999999,
+   "r2": 1.0,
+   "n_at_tx_cap": 3323,
+   "n_at_budget": 948
+  },
+  {
+   "realistic": 1,
+   "workload": "eight bidders",
+   "quantity": "finalize",
+   "slope": 4979.550453554602,
+   "intercept": 600505.57239294,
+   "r2": 0.9997946586773615,
+   "n_at_tx_cap": 3244,
+   "n_at_budget": 879
+  },
+  {
+   "realistic": 1,
+   "workload": "eight bidders",
+   "quantity": "first_claim",
+   "slope": 4975.31551930244,
+   "intercept": 660905.0429646296,
+   "r2": 0.9998703396386851,
+   "n_at_tx_cap": 3235,
+   "n_at_budget": 867
+  },
+  {
+   "realistic": 1,
+   "workload": "half distinct",
+   "quantity": "finalize",
+   "slope": 32361.050453554606,
+   "intercept": 162401.5723929396,
+   "r2": 0.9999951370647845,
+   "n_at_tx_cap": 512,
+   "n_at_budget": 148
+  },
+  {
+   "realistic": 1,
+   "workload": "half distinct",
+   "quantity": "first_claim",
+   "slope": 32356.815519302443,
+   "intercept": 222801.0429646289,
+   "r2": 0.999996934001628,
+   "n_at_tx_cap": 510,
+   "n_at_budget": 146
+  },
+  {
+   "realistic": 1,
+   "workload": "all distinct",
+   "quantity": "finalize",
+   "slope": 59742.5504535546,
+   "intercept": 162401.57239294052,
+   "r2": 0.9999985731521037,
+   "n_at_tx_cap": 277,
+   "n_at_budget": 80
+  },
+  {
+   "realistic": 1,
+   "workload": "all distinct",
+   "quantity": "first_claim",
+   "slope": 59738.31551930244,
+   "intercept": 222801.04296462983,
+   "r2": 0.9999991005056045,
+   "n_at_tx_cap": 276,
+   "n_at_budget": 79
+  }
+ ],
+ "crossings": [
+  {
+   "workload": "all distinct",
+   "realistic": 0,
+   "largest_n_that_fits": 280,
+   "tx_gas_at_that_n": 16728591,
+   "first_n_over": 281,
+   "tx_gas_there": 16788313
+  },
+  {
+   "workload": "half distinct",
+   "realistic": 0,
+   "largest_n_that_fits": 484,
+   "tx_gas_at_that_n": 16746393,
+   "first_n_over": 485,
+   "tx_gas_there": 16778829
+  },
+  {
+   "workload": "all distinct",
+   "realistic": 1,
+   "largest_n_that_fits": 275,
+   "tx_gas_at_that_n": 16737950,
+   "first_n_over": 276,
+   "tx_gas_there": 16797672
+  },
+  {
+   "workload": "half distinct",
+   "realistic": 1,
+   "largest_n_that_fits": 509,
+   "tx_gas_at_that_n": 16775810,
+   "first_n_over": 510,
+   "tx_gas_there": 16808055
+  }
+ ],
+ "checks": [
+  {
+   "realistic": 0,
+   "bidders": 1,
+   "n": 1000,
+   "finalize": 5475519,
+   "first_claim": 5563647,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "one bidder"
+  },
+  {
+   "realistic": 0,
+   "bidders": 8,
+   "n": 1000,
+   "finalize": 6033584,
+   "first_claim": 6114412,
+   "burn": 1,
+   "claimer_has_refund": 0,
+   "workload": "eight bidders"
+  },
+  {
+   "realistic": 1,
+   "bidders": 1,
+   "n": 1000,
+   "finalize": 5174944,
+   "first_claim": 5235595,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "one bidder"
+  },
+  {
+   "realistic": 1,
+   "bidders": 8,
+   "n": 1000,
+   "finalize": 5558285,
+   "first_claim": 5618936,
+   "burn": 0,
+   "claimer_has_refund": 0,
+   "workload": "eight bidders"
+  }
+ ]
+}

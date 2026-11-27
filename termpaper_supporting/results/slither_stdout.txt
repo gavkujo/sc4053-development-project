@@ -1,0 +1,158 @@
+
+Detector: arbitrary-send-eth
+DutchAuction._sendEth(address,uint256) (src/DutchAuction.sol#408-411) sends eth to arbitrary user
+	Dangerous calls:
+	- (success,None) = recipient.call{value: amount}() (src/DutchAuction.sol#409)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations
+
+Detector: incorrect-equality
+DutchAuction._finalize() (src/DutchAuction.sol#287-344) uses a dangerous strict equality:
+	- assert(bool)(surplusWei == 0) (src/DutchAuction.sol#310)
+DutchAuction.claim() (src/DutchAuction.sol#355-363) uses a dangerous strict equality:
+	- tokenAmount == 0 && refundWei == 0 (src/DutchAuction.sol#359)
+DutchAuction.claimTokens() (src/DutchAuction.sol#365-371) uses a dangerous strict equality:
+	- amount == 0 (src/DutchAuction.sol#368)
+DutchAuction.priceAtElapsed(uint256) (src/DutchAuction.sol#214-238) uses a dangerous strict equality:
+	- elapsed == 0 (src/DutchAuction.sol#215)
+DutchAuction.withdrawRefund(address) (src/DutchAuction.sol#373-380) uses a dangerous strict equality:
+	- amount == 0 (src/DutchAuction.sol#377)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+
+Detector: reentrancy-benign
+Reentrancy in DutchAuction.claim() (src/DutchAuction.sol#355-363):
+	External calls:
+	- _finalizeIfClosed() (src/DutchAuction.sol#356)
+		- token.burnEscrow(totalBurnedTokens) (src/DutchAuction.sol#343)
+	State variables written after the call(s):
+	- refundWei = _takeRefundEntitlement(msg.sender) (src/DutchAuction.sol#358)
+		- refundClaimed[bidder] = true (src/DutchAuction.sol#403)
+	- tokenAmount = _takeTokenEntitlement(msg.sender) (src/DutchAuction.sol#357)
+		- tokensClaimed[bidder] = true (src/DutchAuction.sol#396)
+	- refundWei = _takeRefundEntitlement(msg.sender) (src/DutchAuction.sol#358)
+		- totalRefundLiability -= amount (src/DutchAuction.sol#404)
+Reentrancy in DutchAuction.claimTokens() (src/DutchAuction.sol#365-371):
+	External calls:
+	- _finalizeIfClosed() (src/DutchAuction.sol#366)
+		- token.burnEscrow(totalBurnedTokens) (src/DutchAuction.sol#343)
+	State variables written after the call(s):
+	- amount = _takeTokenEntitlement(msg.sender) (src/DutchAuction.sol#367)
+		- tokensClaimed[bidder] = true (src/DutchAuction.sol#396)
+Reentrancy in DutchAuction.withdrawProceeds() (src/DutchAuction.sol#382-391):
+	External calls:
+	- _finalizeIfClosed() (src/DutchAuction.sol#383)
+		- token.burnEscrow(totalBurnedTokens) (src/DutchAuction.sol#343)
+	State variables written after the call(s):
+	- proceedsWithdrawn += availableWei (src/DutchAuction.sol#388)
+Reentrancy in DutchAuction.withdrawRefund(address) (src/DutchAuction.sol#373-380):
+	External calls:
+	- _finalizeIfClosed() (src/DutchAuction.sol#374)
+		- token.burnEscrow(totalBurnedTokens) (src/DutchAuction.sol#343)
+	State variables written after the call(s):
+	- amount = _takeRefundEntitlement(msg.sender) (src/DutchAuction.sol#376)
+		- refundClaimed[bidder] = true (src/DutchAuction.sol#403)
+	- amount = _takeRefundEntitlement(msg.sender) (src/DutchAuction.sol#376)
+		- totalRefundLiability -= amount (src/DutchAuction.sol#404)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+
+Detector: timestamp
+AuctionFactory.createAuction(AuctionFactory.AuctionInput) (src/AuctionFactory.sol#47-73) uses timestamp for comparisons
+	Dangerous comparisons:
+	- start == 0 (src/AuctionFactory.sol#49)
+	- block.timestamp > type()(uint64).max - 1_200 (src/AuctionFactory.sol#50)
+	- start <= block.timestamp (src/AuctionFactory.sol#53)
+DutchAuction.constructor(DutchAuction.Config) (src/DutchAuction.sol#123-147) uses timestamp for comparisons
+	Dangerous comparisons:
+	- config.startTime < block.timestamp || uint256(config.startTime) > type()(uint64).max - DURATION (src/DutchAuction.sol#132)
+DutchAuction.status() (src/DutchAuction.sol#175-182) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < startTime (src/DutchAuction.sol#178)
+DutchAuction.isLogicallyClosed() (src/DutchAuction.sol#184-189) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < startTime (src/DutchAuction.sol#186)
+	- _projectedCloseTime != 0 && block.timestamp >= _projectedCloseTime (src/DutchAuction.sol#187)
+	- block.timestamp >= endTime() (src/DutchAuction.sol#188)
+DutchAuction.logicalClosingTime() (src/DutchAuction.sol#191-194) uses timestamp for comparisons
+	Dangerous comparisons:
+	- _projectedCloseTime != 0 (src/DutchAuction.sol#192)
+DutchAuction.logicalClosingPrice() (src/DutchAuction.sol#196-202) uses timestamp for comparisons
+	Dangerous comparisons:
+	- elapsed > DURATION (src/DutchAuction.sol#200)
+	- closeAt <= startTime (src/DutchAuction.sol#199)
+DutchAuction.currentPrice() (src/DutchAuction.sol#204-212) uses timestamp for comparisons
+	Dangerous comparisons:
+	- _projectedCloseTime != 0 && timestamp >= _projectedCloseTime (src/DutchAuction.sol#206)
+	- timestamp > endTime() (src/DutchAuction.sol#209)
+	- timestamp < startTime (src/DutchAuction.sol#210)
+DutchAuction.priceAtElapsed(uint256) (src/DutchAuction.sol#214-238) uses timestamp for comparisons
+	Dangerous comparisons:
+	- elapsed == 0 (src/DutchAuction.sol#215)
+	- elapsed >= DURATION (src/DutchAuction.sol#216)
+DutchAuction.bid() (src/DutchAuction.sol#240-277) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < startTime (src/DutchAuction.sol#242)
+	- block.timestamp >= endTime() || (_projectedCloseTime != 0 && block.timestamp >= _projectedCloseTime) (src/DutchAuction.sol#243)
+	- excessWei != 0 (src/DutchAuction.sol#263)
+	- totalAcceptedEth >= totalCost (src/DutchAuction.sol#267)
+	- msg.value < neededWei (src/DutchAuction.sol#252)
+DutchAuction._finalizeIfClosed() (src/DutchAuction.sol#283-285) uses timestamp for comparisons
+	Dangerous comparisons:
+	- ! finalized && ! cancelled && isLogicallyClosed() (src/DutchAuction.sol#284)
+DutchAuction._finalize() (src/DutchAuction.sol#287-344) uses timestamp for comparisons
+	Dangerous comparisons:
+	- cancelled || ! isLogicallyClosed() (src/DutchAuction.sol#289)
+	- elapsed > DURATION (src/DutchAuction.sol#293)
+	- soldOut = totalAcceptedEth >= requiredWei (src/DutchAuction.sol#296)
+	- i > 0 && surplusWei > 0 (src/DutchAuction.sol#299)
+	- trimmedWei != 0 (src/DutchAuction.sol#305)
+	- assert(bool)(surplusWei == 0) (src/DutchAuction.sol#310)
+	- assert(bool)(allocatedTokens <= tokenSupply) (src/DutchAuction.sol#333)
+	- totalBurnedTokens != 0 (src/DutchAuction.sol#343)
+	- closeAt <= startTime (src/DutchAuction.sol#292)
+	- item.acceptedWei < surplusWei (src/DutchAuction.sol#304)
+DutchAuction.cancel() (src/DutchAuction.sol#346-353) uses timestamp for comparisons
+	Dangerous comparisons:
+	- cancelled || finalized || block.timestamp >= startTime (src/DutchAuction.sol#348)
+DutchAuction.claim() (src/DutchAuction.sol#355-363) uses timestamp for comparisons
+	Dangerous comparisons:
+	- tokenAmount == 0 && refundWei == 0 (src/DutchAuction.sol#359)
+	- tokenAmount != 0 (src/DutchAuction.sol#361)
+	- refundWei != 0 (src/DutchAuction.sol#362)
+DutchAuction.claimTokens() (src/DutchAuction.sol#365-371) uses timestamp for comparisons
+	Dangerous comparisons:
+	- amount == 0 (src/DutchAuction.sol#368)
+DutchAuction.withdrawRefund(address) (src/DutchAuction.sol#373-380) uses timestamp for comparisons
+	Dangerous comparisons:
+	- amount == 0 (src/DutchAuction.sol#377)
+DutchAuction.withdrawProceeds() (src/DutchAuction.sol#382-391) uses timestamp for comparisons
+	Dangerous comparisons:
+	- assert(bool)(address(this).balance >= totalRefundLiability + availableWei) (src/DutchAuction.sol#387)
+DutchAuction._takeTokenEntitlement(address) (src/DutchAuction.sol#393-397) uses timestamp for comparisons
+	Dangerous comparisons:
+	- amount != 0 (src/DutchAuction.sol#396)
+DutchAuction._takeRefundEntitlement(address) (src/DutchAuction.sol#399-406) uses timestamp for comparisons
+	Dangerous comparisons:
+	- amount != 0 (src/DutchAuction.sol#402)
+DutchAuction._updateProjectedClose(uint256) (src/DutchAuction.sol#413-430) uses timestamp for comparisons
+	Dangerous comparisons:
+	- totalAcceptedEth < reserveCost (src/DutchAuction.sol#415)
+	- low < high (src/DutchAuction.sol#422)
+	- midCost <= totalAcceptedEth (src/DutchAuction.sol#425)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: cyclomatic-complexity
+DutchAuction._finalize() (src/DutchAuction.sol#287-344) has a high cyclomatic complexity (12).
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cyclomatic-complexity
+
+Detector: low-level-calls
+Low level call in DutchAuction._sendEth(address,uint256) (src/DutchAuction.sol#408-411):
+	- (success,None) = recipient.call{value: amount}() (src/DutchAuction.sol#409)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+
+Detector: cache-array-length
+Loop condition i_scope_0 < _commitments.length (src/DutchAuction.sol#313) should use cached array length instead of referencing `length` member of the storage array.
+ Loop condition i_scope_2 < _bidders.length (src/DutchAuction.sol#320) should use cached array length instead of referencing `length` member of the storage array.
+ Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cache-array-length
+. analyzed (19 contracts with 102 detectors), 33 result(s) found
+'forge clean' running (wd: /Users/garv/Desktop/projects/sc4053_dev_project)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: /Users/garv/Desktop/projects/sc4053_dev_project)

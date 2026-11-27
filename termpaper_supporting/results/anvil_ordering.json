@@ -1,0 +1,81 @@
+{
+ "factory": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+ "runs": [
+  {
+   "scenario": "bot pays the highest priority fee after Bob",
+   "tips_gwei": {
+    "alice": 10,
+    "bob": 1,
+    "bot": 5
+   },
+   "arrival_order": [
+    "alice",
+    "bob",
+    "bot"
+   ],
+   "txs": {
+    "alice": {
+     "status": 1,
+     "index_in_block": 0
+    },
+    "bob": {
+     "status": 0,
+     "index_in_block": 2
+    },
+    "bot": {
+     "status": 1,
+     "index_in_block": 1
+    }
+   },
+   "block_order": [
+    "alice",
+    "bot",
+    "bob"
+   ],
+   "price_wei_per_token": 6000000000000000,
+   "tokens_base_units": {
+    "alice": 83333333333333333333,
+    "bob": 0,
+    "bot": 16666666666666666666
+   }
+  },
+  {
+   "scenario": "bot pays less than Bob (control)",
+   "tips_gwei": {
+    "alice": 10,
+    "bob": 5,
+    "bot": 1
+   },
+   "arrival_order": [
+    "alice",
+    "bob",
+    "bot"
+   ],
+   "txs": {
+    "alice": {
+     "status": 1,
+     "index_in_block": 0
+    },
+    "bob": {
+     "status": 1,
+     "index_in_block": 1
+    },
+    "bot": {
+     "status": 0,
+     "index_in_block": 2
+    }
+   },
+   "block_order": [
+    "alice",
+    "bob",
+    "bot"
+   ],
+   "price_wei_per_token": 6000000000000000,
+   "tokens_base_units": {
+    "alice": 83333333333333333333,
+    "bob": 16666666666666666666,
+    "bot": 0
+   }
+  }
+ ]
+}

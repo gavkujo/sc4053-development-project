@@ -1,0 +1,147 @@
+No files changed, compilation skipped
+
+Ran 1 test for termpaper/evidence/Invariants.t.sol:AuctionInvariantTest
+[PASS]
+AuctionInvariantTest invariants:
+[PASS] invariant_capIsRespected
+[PASS] invariant_contractIsSolvent
+[PASS] invariant_entitlementsAreFrozenAfterFinalization
+[PASS] invariant_ethIsConserved
+[PASS] invariant_everyDepositIsChargedOrRefunded
+[PASS] invariant_payoutsMatchEntitlementsExactlyOnce
+[PASS] invariant_proceedsPaidAtMostOnce
+[PASS] invariant_refundLiabilityMatchesUnpaidRefunds
+[PASS] invariant_tokenSupplyIsConserved
+[PASS] invariant_zzCoverageReport
+ AuctionInvariantTest invariants (runs: 500, calls: 50000, reverts: 0)
+
+╭----------------+------------------+-------+---------+----------╮
+| Contract       | Selector         | Calls | Reverts | Discards |
++================================================================+
+| AuctionHandler | bid              | 5651  | 0       | 0        |
+|----------------+------------------+-------+---------+----------|
+| AuctionHandler | bidBurst         | 5604  | 0       | 0        |
+|----------------+------------------+-------+---------+----------|
+| AuctionHandler | cancel           | 5509  | 0       | 0        |
+|----------------+------------------+-------+---------+----------|
+| AuctionHandler | claim            | 5565  | 0       | 0        |
+|----------------+------------------+-------+---------+----------|
+| AuctionHandler | claimTokens      | 5362  | 0       | 0        |
+|----------------+------------------+-------+---------+----------|
+| AuctionHandler | finalize         | 5683  | 0       | 0        |
+|----------------+------------------+-------+---------+----------|
+| AuctionHandler | warp             | 5547  | 0       | 0        |
+|----------------+------------------+-------+---------+----------|
+| AuctionHandler | withdrawProceeds | 5557  | 0       | 0        |
+|----------------+------------------+-------+---------+----------|
+| AuctionHandler | withdrawRefund   | 5522  | 0       | 0        |
+╰----------------+------------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 18.46s (18.46s CPU time)
+
+Ran 13 tests for termpaper/evidence/Evidence.t.sol:EvidenceTest
+[PASS] test_D_adminReentrancyMatrix() (gas: 4875066)
+Logs:
+  CSV,D2,entry_points_tested,4,blocked_by_guard,4
+
+[PASS] test_D_bidderReentrancyMatrix() (gas: 7974807)
+Logs:
+  CSV,D1,entry_points_tested,6,blocked_by_guard,6
+
+[PASS] test_T1_firstClaimerPaysForSettlement() (gas: 15674742)
+Logs:
+  CSV,T1c,first_claim_gas,4041540,second_claim_gas,95384
+  CSV,T1c,first_claim_cost_wei_at_gwei,1,4041540000000000
+  CSV,T1c,first_claim_cost_wei_at_gwei,5,20207700000000000
+  CSV,T1c,first_claim_cost_wei_at_gwei,25,101038500000000000
+
+[PASS] test_T1_gasScalingSweep() (gas: 378846609)
+Logs:
+  CSV,T1d,micro,8,714394,795222,95382
+  CSV,T1d,micro,16,1176010,1211082,95382
+  CSV,T1d,micro,32,2115402,2150474,95382
+  CSV,T1d,micro,48,3054794,3089866,95382
+  CSV,T1d,micro,64,3994186,4029258,95382
+  CSV,T1d,micro,96,5872970,5908042,95382
+  CSV,T1d,micro,128,7751754,7786826,95382
+  CSV,T1d,realistic,8,636455,697106,95382
+  CSV,T1d,realistic,16,1114231,1174882,95382
+  CSV,T1d,realistic,32,2069783,2130434,95382
+  CSV,T1d,realistic,48,3060759,3114110,95382
+  CSV,T1d,realistic,64,3980887,4041538,95382
+  CSV,T1d,realistic,96,5927415,5980766,95382
+  CSV,T1d,realistic,128,7803095,7863746,95382
+
+[PASS] test_T1_lateExhaustionBlocksMarginalBuyer() (gas: 11453343)
+Logs:
+  CSV,T1b,burned_base_units,control,2,treated,12499999999999984500
+  CSV,T1b,sold_base_units,control,99999999999999999998,treated,87500000000000015500
+  CSV,T1b,proceeds_wei,control,449500000000000000,treated,350000000000000062
+
+[PASS] test_T1_perBidGasProfile() (gas: 11521231)
+Logs:
+  CSV,T1e,bid_gas_min,173640,max,242040,mean,181516
+
+[PASS] test_T1_rejectingBidderRecoveryPath() (gas: 3824526)
+Logs:
+  CSV,T1f,combined_claim_reverts,1,finalize_rolled_back,1,claimTokens_succeeds,1
+
+[PASS] test_T1_singleTransactionSlotExhaustion() (gas: 10667509)
+Logs:
+  CSV,T1a,attack_gas_64_bids,4152731,tx_gas_with_intrinsic,4173731
+  CSV,T1a,attacker_eth_wei,64,control_proceeds_wei,950000000000000000
+  CSV,T1a,tokens_sold_base_units,control,100000000000000000000,treated,16000
+  CSV,T1a,tokens_burned_base_units,control,0,treated,99999999999999984000
+  CSV,T1a,supply_cost_at_reserve_wei,400000000000000000,attacker_cost_wei,64
+
+[PASS] test_T2_frontRunningDisplacesVictim() (gas: 7042413)
+Logs:
+  CSV,T2a,victim_tokens_base_units_honest,16666666666666666666,attacked,0
+  CSV,T2a,victim_share_of_supply_ppm,166666
+  CSV,T2a,bot_gain_wei_at_market_price_wei,6000000000000000,0
+  CSV,T2a,bot_gain_wei_at_market_price_wei,8000000000000000,33333333333333333
+  CSV,T2a,bot_gain_wei_at_market_price_wei,12000000000000000,99999999999999999
+
+[PASS] test_T2_orderSensitivitySweep() (gas: 3092)
+Logs:
+  CSV,T2b,bids_below_0.1ETH,oversubscribed,scenarios,91,allocation_changed,91,mean_displaced_ppm,377779
+  CSV,T2b,bids_below_0.1ETH,oversubscribed,max_displaced_ppm,838496
+  CSV,T2c,bids_below_0.1ETH,oversubscribed,swap_changed,19,swap_mean_ppm,11268,swap_max_ppm,133815
+  CSV,T2b,bids_below_0.1ETH,decay_closed,scenarios,109,allocation_changed,36,mean_displaced_ppm,159
+  CSV,T2b,bids_below_0.1ETH,decay_closed,max_displaced_ppm,915
+  CSV,T2c,bids_below_0.1ETH,decay_closed,swap_changed,36,swap_mean_ppm,159,swap_max_ppm,915
+  CSV,T2b,bids_below_0.2ETH,oversubscribed,scenarios,149,allocation_changed,149,mean_displaced_ppm,733232
+  CSV,T2b,bids_below_0.2ETH,oversubscribed,max_displaced_ppm,999999
+  CSV,T2c,bids_below_0.2ETH,oversubscribed,swap_changed,30,swap_mean_ppm,18648,swap_max_ppm,270951
+  CSV,T2b,bids_below_0.2ETH,decay_closed,scenarios,51,allocation_changed,25,mean_displaced_ppm,205
+  CSV,T2b,bids_below_0.2ETH,decay_closed,max_displaced_ppm,1089
+  CSV,T2c,bids_below_0.2ETH,decay_closed,swap_changed,25,swap_mean_ppm,205,swap_max_ppm,1089
+  CSV,T2b,bids_below_0.4ETH,oversubscribed,scenarios,180,allocation_changed,180,mean_displaced_ppm,831014
+  CSV,T2b,bids_below_0.4ETH,oversubscribed,max_displaced_ppm,1000000
+  CSV,T2c,bids_below_0.4ETH,oversubscribed,swap_changed,39,swap_mean_ppm,34703,swap_max_ppm,470941
+  CSV,T2b,bids_below_0.4ETH,decay_closed,scenarios,20,allocation_changed,11,mean_displaced_ppm,266
+  CSV,T2b,bids_below_0.4ETH,decay_closed,max_displaced_ppm,895
+  CSV,T2c,bids_below_0.4ETH,decay_closed,swap_changed,11,swap_mean_ppm,266,swap_max_ppm,895
+  CSV,T2b,bids_below_0.6ETH,oversubscribed,scenarios,194,allocation_changed,194,mean_displaced_ppm,929805
+  CSV,T2b,bids_below_0.6ETH,oversubscribed,max_displaced_ppm,1000000
+  CSV,T2c,bids_below_0.6ETH,oversubscribed,swap_changed,22,swap_mean_ppm,33904,swap_max_ppm,773756
+  CSV,T2b,bids_below_0.6ETH,decay_closed,scenarios,6,allocation_changed,3,mean_displaced_ppm,121
+  CSV,T2b,bids_below_0.6ETH,decay_closed,max_displaced_ppm,476
+  CSV,T2c,bids_below_0.6ETH,decay_closed,swap_changed,3,swap_mean_ppm,121,swap_max_ppm,476
+  CSV,T2b,uniform_price_checks_passed,7554,rejected_bids_total,6832,decay_bound_base_units,125000000000025001
+
+[PASS] test_T3_ownershipIsFixed() (gas: 2648128)
+Logs:
+  CSV,T3a,transfer_reverts,1,renounce_reverts,1,auction_admin_equals_factory_owner,1
+
+[PASS] test_T3_proceedsLockedWhenAdminRejectsEth() (gas: 4039314)
+Logs:
+  CSV,T3b,locked_wei,1000000000000000000,bidder_claim_ok,1,recovered_after_admin_change,1
+
+[PASS] test_T3_stolenKeyCapabilitiesAndLimits() (gas: 14165743)
+Logs:
+  CSV,T3c,scheduled_auctions_cancelled,3,escrow_burned,1,eviction_possible,0,rogue_listed_by_enumeration,1,refunds_protected,1,started_auction_cancellable,0
+
+Suite result: ok. 13 passed; 0 failed; 0 skipped; finished in 97.04s (97.32s CPU time)
+
+Ran 2 test suites in 97.04s (115.50s CPU time): 14 tests passed, 0 failed, 0 skipped (14 total tests)

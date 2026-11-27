@@ -1,0 +1,82 @@
+[
+ {
+  "id": "baseline",
+  "description": "unmodified contract",
+  "compiled": true,
+  "failed_invariants": [],
+  "second_detector": null
+ },
+ {
+  "id": "M1",
+  "description": "token claim flag never set (tokens can be claimed repeatedly)",
+  "compiled": true,
+  "failed_invariants": [
+   "invariant_payoutsMatchEntitlementsExactlyOnce"
+  ],
+  "second_detector": null
+ },
+ {
+  "id": "M2",
+  "description": "refund claim flag never set",
+  "compiled": true,
+  "failed_invariants": [
+   "invariant_payoutsMatchEntitlementsExactlyOnce",
+   "invariant_refundLiabilityMatchesUnpaidRefunds"
+  ],
+  "second_detector": null
+ },
+ {
+  "id": "M3",
+  "description": "refund liability not reduced when a refund is paid",
+  "compiled": true,
+  "failed_invariants": [
+   "invariant_contractIsSolvent",
+   "invariant_refundLiabilityMatchesUnpaidRefunds"
+  ],
+  "second_detector": null
+ },
+ {
+  "id": "M4",
+  "description": "withdrawn proceeds not recorded (proceeds can be withdrawn repeatedly)",
+  "compiled": true,
+  "failed_invariants": [
+   "invariant_contractIsSolvent",
+   "invariant_proceedsPaidAtMostOnce"
+  ],
+  "second_detector": null
+ },
+ {
+  "id": "M5",
+  "description": "charge rounded down instead of up",
+  "compiled": true,
+  "failed_invariants": [
+   "invariant_everyDepositIsChargedOrRefunded"
+  ],
+  "second_detector": null
+ },
+ {
+  "id": "M6",
+  "description": "immediate overbid surplus counted twice (the class of defect found in the project audit)",
+  "compiled": true,
+  "failed_invariants": [
+   "invariant_everyDepositIsChargedOrRefunded"
+  ],
+  "second_detector": null
+ },
+ {
+  "id": "M7",
+  "description": "commitment cap check removed",
+  "compiled": true,
+  "failed_invariants": [
+   "invariant_capIsRespected"
+  ],
+  "second_detector": null
+ },
+ {
+  "id": "M8",
+  "description": "allocation rounded up instead of down",
+  "compiled": true,
+  "failed_invariants": [],
+  "second_detector": "killed by uniform-price sweep"
+ }
+]
